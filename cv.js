@@ -87,13 +87,13 @@ function setLang(lang) {
     });
   }, LANG_OUT_MS);
 }
-/* ---------- Link to the game: site address + /LaserChess/, never hardcoded ---------- */
+/* ---------- Link to the game: site address + /LaserChess/ (hardcoded only when opened from disk) ---------- */
 function initGameLink() {
   var link = document.getElementById('game-link');
   if (!link) return;
-  // Opened from disk (file://) there is no site address to build on: keep only the button, no QR / printed URL
-  if (!/^https?:$/.test(location.protocol)) return;
-  var url = location.origin + '/LaserChess/';
+  // Opened from disk (file://) there is no site address to build on: fall back to the published site
+  var origin = /^https?:$/.test(location.protocol) ? location.origin : 'https://cobalt38.github.io';
+  var url = origin + '/LaserChess/';
   link.href = url;
   document.getElementById('game-url').textContent = url.replace(/^https?:\/\//, '').replace(/\/$/, '');
   if (typeof makeQR !== 'function') return;

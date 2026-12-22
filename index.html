@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mario Bonanno — CV</title>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
   <link rel="icon" type="image/webp" href="favicon.webp">
   <script>
     /* On open, pick dark or light from the OS setting (before first paint); the button then toggles between the two */
@@ -36,11 +36,11 @@
   <!-- SIDEBAR -->
   <aside class="sidebar">
     <div class="photo-ring">
-      <img src="foto-Profilo.jpg" alt="Mario Bonanno">
+      <img src="foto-profilo-2026.jpg" alt="Mario Bonanno">
     </div>
     <div class="sidebar-name">Mario Bonanno</div>
     <div class="sidebar-role-bar l-en">PhD Researcher · CS &amp; AI</div>
-    <div class="sidebar-role-bar l-it hidden">Dottorando · Informatica &amp; AI</div>
+    <div class="sidebar-role-bar l-it hidden">Dottorando · Informatica &amp; IA</div>
 
     <div class="sidebar-section">
       <div class="sidebar-label l-en">Contact</div>
@@ -110,7 +110,7 @@
 
   <!-- MAIN -->
   <main class="main-col">
-    <div class="main-name">Mario <span class="name-accent">Bonanno</span></div>
+    <h1 class="main-name">Mario <span class="name-accent">Bonanno</span></h1>
     <div class="main-role l-en">PhD Researcher in Computer Science &middot; University of Catania</div>
     <div class="main-role l-it hidden">Dottorando in Informatica &middot; Universit&agrave; di Catania</div>
 
@@ -180,7 +180,7 @@
 
       <div class="exp-entry">
         <div>
-          <div class="exp-role l-en">Intern &mdash; Embedded AI</div><div class="exp-role l-it hidden">Tirocinante &mdash; AI su microcontrollore</div>
+          <div class="exp-role l-en">Intern &mdash; Embedded AI</div><div class="exp-role l-it hidden">Tirocinante &mdash; IA su microcontrollore</div>
           <div class="exp-company">STMicroelectronics</div>
         </div>
         <div class="exp-date"><span class="l-en">Apr 2019 &mdash; May 2019</span><span class="l-it hidden">Apr 2019 &mdash; Mag 2019</span></div>
@@ -226,11 +226,27 @@
         <div class="edu-dot faint"></div>
         <div>
           <div class="edu-title l-en">High School Diploma (Classical) &mdash; <span style="color:var(--ink-muted);font-weight:400">Liceo N. Spedalieri, Catania</span></div>
-          <div class="edu-title l-it hidden">Diploma di Maturit&agrave; Classica &mdash; <span style="color:var(--ink-muted);font-weight:400">Liceo N. Spedalieri</span></div>
+          <div class="edu-title l-it hidden">Diploma di Maturit&agrave; Classica &mdash; <span style="color:var(--ink-muted);font-weight:400">Liceo N. Spedalieri, Catania</span></div>
           <div class="edu-sub l-en">July 2014</div>
           <div class="edu-sub l-it hidden">Luglio 2014</div>
         </div>
       </div>
+    </section>
+
+    <!-- PUBLICATIONS: title, authors and venue stay in the original language; one .pub per paper, newest first -->
+    <section class="section">
+      <h2 class="section-title"><span class="l-en">Publications</span><span class="l-it hidden">Pubblicazioni</span></h2>
+      <article class="pub">
+        <h3 class="pub-title" lang="en">BDI-Driven Indoor Positioning and Assistance via Hermes Mesh Networks and LLM Interfaces</h3>
+        <div class="exp-date"><span class="l-en">Oct 2025</span><span class="l-it hidden">Ott 2025</span></div>
+        <p class="pub-authors"><strong>Mario Bonanno</strong>, Miriana Russo, Corrado Santoro, Federico Fausto Santoro, Alessio Tudisco</p>
+        <p class="pub-venue"><cite lang="en">2025 IEEE Conference on Pervasive and Intelligent Computing (PICom)</cite>, Hakodate, <span class="l-en">Japan</span><span class="l-it hidden">Giappone</span>, <span class="pub-pages">pp. 315&ndash;320</span></p>
+        <p class="pub-desc">
+          <span class="l-en">An indoor positioning system for offices and schools: ESP32 boards form a LoRa and Bluetooth Low Energy mesh, the application follows the BDI agent model, and an LLM turns plain-language questions into SQL queries on the collected data.</span>
+          <span class="l-it hidden">Un sistema di localizzazione indoor per uffici e scuole: schede ESP32 formano una rete mesh LoRa e Bluetooth Low Energy, l'applicazione segue il modello ad agenti BDI e un LLM traduce le domande in linguaggio naturale in query SQL sui dati raccolti.</span>
+        </p>
+        <a class="pub-doi" href="https://doi.org/10.1109/PICom68402.2025.00056" target="_blank" rel="noopener">doi.org/10.1109/PICom68402.2025.00056</a>
+      </article>
     </section>
 
     <!-- PROJECTS -->
