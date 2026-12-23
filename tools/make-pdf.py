@@ -1,10 +1,10 @@
 """Makes the two PDFs behind the "Save as PDF" button: one continuous page per language, no page breaks.
-Run it again after every change to index.html, cv.css or cv.js:  python tools/make-pdf.py
+GitHub runs it at every push (.github/workflows/site.yml); to try it here:  python tools/make-pdf.py
 Needs a Chromium browser (Edge or Chrome); set BROWSER to its path if it is not found."""
 import glob, os, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BROWSERS = [os.environ.get('BROWSER', '')] + [p for pattern in (
+BROWSERS = [os.environ.get('BROWSER', ''), shutil.which('google-chrome') or ''] + [p for pattern in (
     'C:/Program Files*/Google/Chrome/Application/chrome.exe',
     'C:/Program Files*/Microsoft/Edge/Application/msedge.exe',
     'C:/Program Files*/Microsoft/EdgeCore/*/msedge.exe') for p in glob.glob(pattern)]
@@ -90,6 +90,10 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d:
             job.kill()
         if not out.is_file():
             sys.exit(f'{lang}: the browser made no PDF')
+        # without the web fonts the layout is wrong: better no PDF than an ugly one
+        for font in (b'Syne', b'DMSans'):
+            if font not in out.read_bytes():
+                sys.exit(f'{lang}: font {font.decode()} not loaded')
         pages = out.read_bytes().count(b'/Type /Page\n')
         if pages != 1:
             sys.exit(f'{lang}: expected 1 page, got {pages}')
