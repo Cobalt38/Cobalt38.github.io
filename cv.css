@@ -76,6 +76,15 @@ body { background: var(--surface); color: var(--ink); font-family: 'DM Sans', sa
   padding: 0.6rem 2rem; background: var(--bar-bg);
   backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); gap: 0.25rem;
 }
+.pdf-btn {
+  display: flex; align-items: center; gap: 0.45rem; margin-right: auto; padding: 0.35rem 0.9rem;
+  border: 1.5px solid var(--border); border-radius: 50px; background: none; cursor: pointer; white-space: nowrap;
+  font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em;
+  color: var(--ink-soft); transition: border-color 0.2s, color 0.2s;
+}
+.pdf-btn:hover { border-color: var(--ink-muted); color: var(--ink); }
+.pdf-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pdf-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
 .bar-sep { width: 1px; height: 1.3rem; background: var(--border); margin: 0 0.5rem; }
 .theme-btn {
   position: relative; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
@@ -238,6 +247,10 @@ body { background: var(--surface); color: var(--ink); font-family: 'DM Sans', sa
   .main-name { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 }
 @media screen and (max-width:480px) {
+  /* no room for the text: icon only, the name stays in aria-label */
+  .lang-bar { padding-left:1rem; padding-right:1rem; }
+  .pdf-label { display:none; }
+  .pdf-btn { padding:0.5rem; }
   .exp-entry { grid-template-columns:minmax(0, 1fr); }
   .exp-date { text-align:left; }
   .pub { grid-template-columns:minmax(0, 1fr); }
@@ -254,7 +267,12 @@ body { background: var(--surface); color: var(--ink); font-family: 'DM Sans', sa
   .sidebar { border-radius:0; }
   .section { --fy:1.2rem; margin-top:1.6rem; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
   .section:not(:has(.exp-entry)) { break-inside:avoid; }
-  .exp-entry { margin-bottom:1rem; padding-bottom:1rem; }
+  .profile-text { line-height:1.55; }
+  .exp-entry { margin-bottom:0.75rem; padding-bottom:0.75rem; row-gap:0; }
+  .exp-entry .exp-company { margin-bottom:0; }
+  .exp-bullets { margin-top:0.25rem; }
+  .exp-bullets li { padding-top:0.1rem; padding-bottom:0.1rem; }
+  .edu-entry { margin-bottom:0.7rem; }
   .section-title { break-after:avoid; }
   .exp-entry, .edu-entry, .pub, .interests-row { break-inside:avoid; }
   .lang-bar { display:none; }

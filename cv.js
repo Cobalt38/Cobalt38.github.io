@@ -57,6 +57,9 @@ function applyLang(lang) {
   document.getElementById('btn-en').classList.toggle('active', !isIt);
   document.getElementById('btn-it').classList.toggle('active', isIt);
   updateThemeBtn();
+  var pdf = document.getElementById('btn-pdf');
+  pdf.title = isIt ? 'Salva come PDF (dalla finestra di stampa)' : 'Save as PDF (from the print dialog)';
+  pdf.setAttribute('aria-label', isIt ? 'Salva come PDF' : 'Save as PDF');
 }
 function setLang(lang) {
   var id = ++langSwitchId;
@@ -111,6 +114,8 @@ function initGameLink() {
 
 document.getElementById('btn-en').addEventListener('click', function () { setLang('en'); });
 document.getElementById('btn-it').addEventListener('click', function () { setLang('it'); });
+// The print dialog offers "Save as PDF": same page, current language, print styles
+document.getElementById('btn-pdf').addEventListener('click', function () { window.print(); });
 document.getElementById('btn-theme').addEventListener('click', toggleTheme);
 applyLang('en');
 try { initGameLink(); } catch (e) { /* the link keeps its relative href; the rest of the page is unaffected */ }
