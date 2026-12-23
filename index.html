@@ -17,10 +17,11 @@
 <body>
 
 <nav class="lang-bar">
-  <button class="pdf-btn" id="btn-pdf" type="button">
+  <!-- the PDFs are made by tools/make-pdf.py; cv.js picks the one of the current language -->
+  <a class="pdf-btn" id="btn-pdf" href="Mario-Bonanno-CV-en.pdf" download>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
     <span class="pdf-label"><span class="l-en">Save as PDF</span><span class="l-it hidden">Salva come PDF</span></span>
-  </button>
+  </a>
   <button class="lang-btn active" id="btn-en">
     <svg viewBox="0 0 32 32"><rect x="1" y="4" width="30" height="24" rx="4" ry="4" fill="#071b65"/><path d="M5.1,4H5C3,4,1.4,5.4,1.1,7.3L26.9,28H27c2,0,3.6-1.4,3.9-3.3L5.1,4Z" fill="#fff"/><path d="M22.25,19h-2.5l9.9,7.9c.4-.4,.7-.8,.9-1.3l-8.4-6.7Z" fill="#b92932"/><path d="M1.4,6.3l8.4,6.7h2.5L2.3,5.1c-.4,.4-.7,.8-.9,1.3Z" fill="#b92932"/><path d="M5,28h.1L31,7.3c-.3-1.9-2-3.3-3.9-3.3H27L1.1,24.7c.3,1.9,2,3.3,3.9,3.3Z" fill="#fff"/><rect x="13" y="4" width="6" height="24" fill="#fff"/><rect x="1" y="13" width="30" height="6" fill="#fff"/><rect x="14" y="4" width="4" height="24" fill="#b92932"/><rect x="14" y="1" width="4" height="30" transform="translate(32) rotate(90)" fill="#b92932"/></svg>
     English
